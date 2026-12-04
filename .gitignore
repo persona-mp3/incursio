@@ -34,4 +34,4 @@ logs/
 debug
 
 
-./incursio/.mvn/
+incursio/.mvn/
