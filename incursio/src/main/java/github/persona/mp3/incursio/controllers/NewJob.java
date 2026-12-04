@@ -16,9 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class NewJob {
 	@PostMapping("/v1/incursio/new-job")
 	public NewJobResponse createNewJob(@Valid @RequestBody NewJobRequest req) {
-		NewJobResponse response = new NewJobResponse();
-		response.jobId = 1L;
-		response.status = JobStatus.PENDING;
+		NewJobResponse response = NewJobResponse.builder()
+				.jobId(1L).status(JobStatus.PENDING).build();
 		log.debug("request_recvd:: {}", req);
 		return response;
 	}
