@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <!-- Colored pattern for Console -->
+        <Property name="CONSOLE_LOG_PATTERN">%clr{%d{yyyy-MM-dd HH:mm:ss.SSS}}{faint} %clr{%5p} %clr{${sys:PID:- }}{magenta} %clr{---}{faint} %clr{[%15.15t]}{faint} %clr{%-40.40c{1.}}{cyan} %clr{:}{faint} %m%n%xwEx</Property>
+        
+        <!-- Plain text pattern for File (no ANSI color codes) -->
+        <Property name="FILE_LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
+        
+        <Property name="LOG_DIR">logs</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Console Output with Colors -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${CONSOLE_LOG_PATTERN}" disableAnsi="false"/>
+        </Console>
+
+        <!-- Rolling File Output without Colors -->
+        <!-- <RollingFile name="FileAppender" -->
+        <!--              fileName="${LOG_DIR}/application.log" -->
+        <!--              filePattern="${LOG_DIR}/application-%d{yyyy-MM-dd}-%i.log.gz"> -->
+        <!--     <PatternLayout pattern="${FILE_LOG_PATTERN}"/> -->
+        <!--     <Policies> -->
+        <!--         <TimeBasedTriggeringPolicy interval="1" modulate="true"/> -->
+        <!--         <SizeBasedTriggeringPolicy size="10MB"/> -->
+        <!--     </Policies> -->
+        <!--     <DefaultRolloverStrategy max="10"/> -->
+        <!-- </RollingFile> -->
+    </Appenders>
+
+    <Loggers>
+        <Logger name="carvan" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileAppender"/>
+        </Logger>
+
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <!-- <AppenderRef ref="FileAppender"/> -->
+        </Root>
+    </Loggers>
+</Configuration>
+
