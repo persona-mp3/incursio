@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres
+    container_name: incursio-container
+    environment:
+      POSTGRES_USER: incursio
+      POSTGRES_PASSWORD: incursio
+      POSTGRES_DB: incursio
+
+    ports:
+      - "5432:5432"
+
