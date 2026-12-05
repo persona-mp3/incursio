@@ -22,18 +22,19 @@ async function create_new_job() {
 }
 
 async function job_status(job_info) {
-	const { job_id, job_status } = job_info
+	// const { job_id, job_status } = job_info
+	const job_id = 3;
+
 	const endpoint = `${INCURSIO}/status?id=${job_id}`
 	const request = await fetch(endpoint, {
 		method: "GET",
 		headers: { "Content-Type": "application/json" },
 	})
 	const response = await request.json()
-	console.log("initial-status: ", job_status)
 	console.log("response", response)
 	return response
 
 }
 
 // const job_info = await create_new_job();
-const current_status = await job_status(job_info)
+const current_status = await job_status({})
