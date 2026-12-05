@@ -4,13 +4,18 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import org.hibernate.validator.constraints.URL;
 
 @Data
 public class NewJobRequest {
+	@JsonProperty(value = "job_id")
+	Long jobId;
+
 	@JsonProperty(value = "job_name")
 	@NotNull
 	public String jobName;
 
+	@URL
 	@JsonProperty(value = "github_url")
 	@NotNull
 	@NotEmpty
@@ -26,6 +31,3 @@ public class NewJobRequest {
 	@JsonProperty(value = "should_retry")
 	public int shouldRetry;
 }
-
-// [12:56] devv::incursioo (main) | docker exec -it incursio-container psql -U
-// incursio

@@ -1,3 +1,12 @@
+# source:: https://hackernoon.com/using-postgres-effectively-in-spring-boot-applications
 spring:
-  application:
-    name: incursio
+ datasource:
+   url: jdbc:postgresql://localhost:5432/incursio
+   username: incursio
+   password: incursio
+ jpa:
+   # hibernate:
+   #   ddl-auto: <create | create-drop | update | validate | none>
+   properties:
+     hibernate:
+       dialect: org.hibernate.dialect.PostgreSQLDialect
