@@ -17,7 +17,7 @@ func NewContainer(j Job) (*container, error) {
 		return nil, err
 	}
 	return &container{
-		Name:         fmt.Sprintf("icurclient-%s_%d", j.JobName, j.JobId),
+		Name:         fmt.Sprintf("icurclient_%d-%s", j.JobId, j.JobName),
 		ArtefactPath: artefactPath,
 		Job:          j,
 	}, nil
@@ -25,7 +25,7 @@ func NewContainer(j Job) (*container, error) {
 
 func (c *container) Spawn() error {
 	// actually try to spin up the docker container
-	log.Printf("spawning container with name: %s for job: %s_\n", c.Name, c.Job.JobName)
+	log.Printf("spawning new container %s\n", c.Name)
 	if err := c.prepareEnvironment(); err != nil {
 		return fmt.Errorf("while spawning: %w", err)
 	}
@@ -38,10 +38,10 @@ func (c *container) prepareEnvironment() error {
 	return nil
 }
 
-func (c *container) ExecuteJob() error {
+func (c *container) ExecuteJob() (Status, error) {
 	defer c.teardown()
 	log.Printf("successfully executed job: [%s]::%s\n", c.Name, c.Job.JobName)
-	return nil
+	return StatusSuccess, nil
 }
 
 func (c *container) teardown() error {

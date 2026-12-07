@@ -4,6 +4,7 @@ import static github.persona.mp3.jooq.tables.Jobs.JOBS;
 import static github.persona.mp3.jooq.tables.Schedule.SCHEDULE;
 
 import github.persona.mp3.incursio.dto.JobStatus;
+import github.persona.mp3.incursio.dto.JobStatusRequest;
 import github.persona.mp3.incursio.dto.NewJobRequest;
 import github.persona.mp3.incursio.dto.NewJobResponse;
 import jakarta.validation.Valid;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
 
 @Log4j2
 @RestController
@@ -42,6 +44,19 @@ public class Jobs {
 				.builder().jobId(jobId).status(JobStatus.PENDING)
 				.build();
 
+		RestClient client = RestClient.create();
+
+		// TODO: this should involve getting current machines online
+		log.info("contacting incursioclient locally");
+		client.post()
+				.uri("http://localhost:8090/v1/incursioclient/execute/{id}", jobId)
+				.retrieve()
+				.toBodilessEntity();
+
+		// RestClient client =
+		// RestClient.create(String.format("http://localhost:8090/v1/incursioclient/%d",
+		// jobId));
+		// client.post();
 		return response;
 	}
 
@@ -59,5 +74,11 @@ public class Jobs {
 		}
 		return ResponseEntity.ok().body(stats);
 
+	}
+
+	@PostMapping("/job-update")
+	public ResponseEntity<?> receiveJobUpdateFromClient(@Valid @RequestBody JobStatusRequest req) {
+		log.info("new report: {}", req);
+		return ResponseEntity.ok().build();
 	}
 }

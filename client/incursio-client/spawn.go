@@ -1,7 +1,6 @@
 package incursioclient
 
 import (
-	"fmt"
 	pq "github.com/lib/pq"
 	"log"
 	"time"
@@ -21,31 +20,26 @@ type Job struct {
 // TODO: agent containers should have the defaults installed
 // - git
 
-func ExecuteJob(job Job) (logPath string, err error) {
-	log.Printf(
-		`executing job: %s
-		 stored_on: %s,
-		 commands: %+v, 
-		 toolchain: %+v
-
-		`,
-		job.JobName, job.GithubUrl, []string(job.Commands), []string(job.ToolChain))
-	log.Printf("%+v\n\n", job)
-
+func ExecuteJob(job Job) JobStatusResponse {
+	resp := JobStatusResponse{}
 	container, err := NewContainer(job)
-
 	if err != nil {
-		return "", err
+		resp.Error = err.Error()
+		resp.JobStatus = StatusFailed
+		return resp
 	}
 
-	if err := container.Spawn(); err != nil {
-		return "", err
+	err = container.Spawn()
+	if err != nil {
+		resp.Error = err.Error()
+		resp.JobStatus = StatusFailed
+		return resp
 	}
 
-	if err := container.ExecuteJob(); err != nil {
-		return "", err
-	}
+	log.Printf("new container spawned: %s\n", container.Name)
 
-	fmt.Printf("\n\n")
-	return container.ArtefactPath, nil
+	stats, err := container.ExecuteJob()
+	resp.ArtefactPath = container.ArtefactPath
+	resp.JobStatus = stats
+	return resp
 }
